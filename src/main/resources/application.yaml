@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: demo-keycloak
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${keycloak.auth-server-url}/realms/${keycloak.realm}
+
+keycloak:
+  auth-server-url: http://localhost:9090
+  realm: demo-realm
+  client-id: demo-client
+  client-secret: qUylJUtMg7XGTNTls0SWiKu0XUzOpQJv
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true
+    url: /v3/api-docs
+
+feign:
+  client:
+    config:
+      keycloak-client:
+        loggerLevel: FULL

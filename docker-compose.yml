@@ -1,0 +1,8 @@
+include:
+  - path: docker/postgres.yml
+  - path: docker/keycloak.yml
+  - path: docker/pgadmin.yml
+
+networks:
+  demo-network:
+    driver: bridge
